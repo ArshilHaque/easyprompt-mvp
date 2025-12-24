@@ -1,0 +1,52 @@
+{
+    "manifest_version": 3,
+    "name": "EasyPrompt",
+    "version": "0.1.0",
+    "description": "Improve and refine prompts inside ChatGPT.",
+    "permissions": ["storage", "tabs", "scripting", "webRequest", "notifications"],
+    "host_permissions": [
+      "https://chatgpt.com/*",
+      "https://chat.openai.com/*",
+      "https://api.openai.com/*",
+      "https://easyprompt-backend-production.up.railway.app/*",
+      "https://crqaugwmmoafvbjhrrsw.supabase.co/*"
+    ],
+    "externally_connectable": {
+      "matches": [
+        "https://easyprompt-backend-production.up.railway.app/*"
+      ]
+    },
+    "action": {
+      "default_title": "EasyPrompt"
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "web_accessible_resources": [
+      {
+        "resources": ["libs/supabase.umd.js"],
+        "matches": [
+          "https://chatgpt.com/*",
+          "https://www.chatgpt.com/*",
+          "https://chat.openai.com/*"
+        ]
+      }
+    ],
+    "content_scripts": [
+      {
+        "matches": [
+          "https://chatgpt.com/*",
+          "https://www.chatgpt.com/*",
+          "https://chat.openai.com/*",
+          "https://chatgpt.com/",
+          "https://www.chatgpt.com/",
+          "https://chat.openai.com/"
+        ],
+        "js": ["config.js", "auth.js", "content.js"],
+        "css": ["styles.css"],
+        "run_at": "document_idle",
+        "all_frames": false
+      }
+    ]
+  }
+  

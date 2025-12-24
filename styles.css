@@ -1,0 +1,557 @@
+/* EasyPrompt Container - Wrapper for button alignment */
+#easyprompt-container {
+  display: flex;
+  align-items: center;
+  margin-right: 6px;
+}
+
+/* EasyPrompt Button - Integrated into input bar */
+.easyprompt-button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.4;
+  margin: 0 4px;
+  vertical-align: middle;
+  height: auto;
+  min-height: 28px;
+  /* Ensure horizontal layout */
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+.easyprompt-button:hover {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.easyprompt-button:active {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(0.98);
+}
+
+.easyprompt-button-active {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.easyprompt-button-text {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.easyprompt-caret {
+  font-size: 9px;
+  color: #6b7280;
+  transition: transform 0.2s ease;
+  margin-left: 2px;
+  line-height: 1;
+}
+
+.easyprompt-button-active .easyprompt-caret {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.easyprompt-dropdown {
+  position: fixed;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 10000;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.easyprompt-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #374151;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.easyprompt-dropdown-item:hover {
+  background: #f9fafb;
+}
+
+.easyprompt-dropdown-item:active {
+  background: #f3f4f6;
+}
+
+.easyprompt-dropdown-item .easyprompt-icon {
+  font-size: 14px;
+  width: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.easyprompt-dropdown-item span:not(.easyprompt-icon):not(.easyprompt-pro-badge) {
+  flex: 1;
+}
+
+.easyprompt-pro-badge {
+  background: #fbbf24;
+  color: #78350f;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.easyprompt-dropdown-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 4px 0;
+}
+
+/* Ensure button doesn't interfere with ChatGPT UI */
+#easyprompt-button {
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  position: relative;
+  z-index: 1000;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Refine Panel */
+.easyprompt-refine-panel {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  z-index: 99999 !important;
+  width: 90% !important;
+  max-width: 600px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  max-height: 80vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.easyprompt-refine-panel-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  z-index: 99998 !important;
+  backdrop-filter: blur(2px);
+}
+
+.easyprompt-refine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.easyprompt-refine-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.easyprompt-refine-close {
+  background: none !important;
+  border: none !important;
+  font-size: 24px !important;
+  color: #6b7280 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+  transition: all 0.15s ease !important;
+}
+
+.easyprompt-refine-close:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #374151 !important;
+}
+
+.easyprompt-refine-content {
+  padding: 20px;
+}
+
+.easyprompt-refine-original {
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: #374151;
+  border-left: 3px solid #3b82f6;
+}
+
+.easyprompt-refine-loading {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.easyprompt-refine-question {
+  margin-bottom: 24px;
+}
+
+.easyprompt-refine-question:last-child {
+  margin-bottom: 0;
+}
+
+.easyprompt-refine-additional {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.easyprompt-refine-additional-input {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #374151;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.easyprompt-refine-additional-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.easyprompt-refine-additional-input::placeholder {
+  color: #9ca3af;
+}
+
+.easyprompt-refine-question-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.easyprompt-refine-question-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.easyprompt-refine-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.easyprompt-refine-option {
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #374151;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  position: relative;
+}
+
+.easyprompt-refine-option:hover {
+  background: #f9fafb;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.easyprompt-refine-option.selected {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.easyprompt-refine-option.selected::before {
+  content: '✓';
+  margin-right: 6px;
+  font-weight: bold;
+}
+
+/* Refine Options Container - for displaying multiple refinement options */
+#easyprompt-refine-options-container {
+  padding: 20px 0 !important;
+  text-align: left !important;
+}
+
+#easyprompt-refine-options-container > div {
+  width: 100%;
+}
+
+/* Refine Option Buttons - Full-width option buttons (MVP behavior) */
+.easyprompt-refine-panel .easyprompt-refine-option {
+  width: 100% !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  text-align: left !important;
+  background: #ffffff !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  color: #374151 !important;
+  transition: all 0.2s ease !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.easyprompt-refine-panel .easyprompt-refine-option:hover {
+  background: #eff6ff !important;
+  border-color: #3b82f6 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+
+.easyprompt-refine-panel .easyprompt-refine-option:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.1);
+}
+
+.easyprompt-refine-panel .easyprompt-refine-option:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Refine Option Button Internal Structure */
+.easyprompt-refine-panel .easyprompt-refine-option > div:first-child {
+  font-weight: 500 !important;
+  margin-bottom: 4px !important;
+  color: #1f2937 !important;
+  font-size: 14px !important;
+}
+
+.easyprompt-refine-panel .easyprompt-refine-option > div:last-child {
+  color: #6b7280 !important;
+  line-height: 1.5 !important;
+  font-size: 14px !important;
+}
+
+.easyprompt-refine-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.easyprompt-refine-cancel,
+.easyprompt-refine-apply {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.easyprompt-refine-cancel {
+  background: #ffffff;
+  color: #374151;
+}
+
+.easyprompt-refine-cancel:hover {
+  background: #f9fafb;
+}
+
+.easyprompt-refine-apply {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.easyprompt-refine-apply:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.easyprompt-refine-apply:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* API Setup Modal */
+.easyprompt-api-setup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100002;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.easyprompt-api-setup-content {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.easyprompt-api-setup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.easyprompt-api-setup-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.easyprompt-api-setup-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.easyprompt-api-setup-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #374151;
+}
+
+.easyprompt-api-setup-body {
+  padding: 24px;
+}
+
+.easyprompt-api-setup-body p {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.easyprompt-api-key-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.easyprompt-api-key-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.easyprompt-api-setup-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.easyprompt-api-key-save,
+.easyprompt-api-key-cancel {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.easyprompt-api-key-save {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+  flex: 1;
+}
+
+.easyprompt-api-key-save:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.easyprompt-api-key-cancel {
+  background: #ffffff;
+  color: #374151;
+}
+
+.easyprompt-api-key-cancel:hover {
+  background: #f9fafb;
+}
+
+.easyprompt-api-setup-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0;
+  font-style: italic;
+}
